@@ -18,94 +18,64 @@
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="A new Flutter project.">
+  <!-- OLD CODE: <meta name="description" content="A new Flutter project."> -->
+  <!-- TODO: Review placeholder (search engine description) -->
+  <meta name="description" content="Portfolio of Akram Younes, software developer and computer engineer: mobile, web and embedded projects.">
+  <meta name="theme-color" content="#0A0E17">
 
   <!-- iOS meta tags & icons -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="dir_website">
+  <meta name="apple-mobile-web-app-title" content="my_website">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
   <!-- Favicon -->
-  <link rel="apple-touch-icon" sizes="57x57" href="/apple-icon-57x57.png">
-<link rel="apple-touch-icon" sizes="60x60" href="/apple-icon-60x60.png">
-<link rel="apple-touch-icon" sizes="72x72" href="/apple-icon-72x72.png">
-<link rel="apple-touch-icon" sizes="76x76" href="/apple-icon-76x76.png">
-<link rel="apple-touch-icon" sizes="114x114" href="/apple-icon-114x114.png">
-<link rel="apple-touch-icon" sizes="120x120" href="/apple-icon-120x120.png">
-<link rel="apple-touch-icon" sizes="144x144" href="/apple-icon-144x144.png">
-<link rel="apple-touch-icon" sizes="152x152" href="/apple-icon-152x152.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png">
-<link rel="icon" type="image/png" sizes="192x192"  href="/android-icon-192x192.png">
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-<link rel="manifest" href="/manifest.json">
-<meta name="msapplication-TileColor" content="#ffffff">
-<meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
-<meta name="theme-color" content="#ffffff">
+  <link rel="icon" type="image/png" href="favicon.png"/>
 
-  <title>dir_website</title>
+  <!-- OLD CODE: <title>my_website</title> -->
+  <title>Akram Younes | Software Developer &amp; Computer Engineer</title>
   <link rel="manifest" href="manifest.json">
 
+  <!-- OLD CODE (legacy flutter.js setup, was here in <head>):
   <script>
     // The value below is injected by flutter build, do not touch.
-    const serviceWorkerVersion = "976793228";
+    const serviceWorkerVersion = "537839674" /* Flutter's service worker is deprecated and will be removed in a future Flutter release. */;
   </script>
-  <!-- This script adds the flutter initialization JS code -->
+  <!- - This script adds the flutter initialization JS code - ->
   <script src="flutter.js" defer></script>
+  -->
 
   <style>
-    /* Add your custom CSS styles for the splash screen */
-    #splash-screen {
-        /* Center the splash screen horizontally */
-        position: fixed;
-        top: 25%; /* Adjust this value to position the element at 1/4 from the top */
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background-color: #ffffff; /* Set your desired background color */
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        flex-direction: column;
+    body { margin: 0; background: #0A0E17; }
+    #loader {
+      position: fixed; inset: 0; display: flex; align-items: center;
+      justify-content: center; background: #0A0E17;
+      transition: opacity .5s ease; z-index: 10;
     }
-
-    #loading-text {
-        font-size: 20px;
-        font-weight: bold;
-        transition: opacity 0.5s ease-in-out; /* Add a transition effect */
+    #loader.done { opacity: 0; pointer-events: none; }
+    #loader div {
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 3px solid #2A354B; border-top-color: #2DD4BF;
+      animation: spin .9s linear infinite;
     }
-
-    /* Add a class to apply the animation */
-    .loading-animation {
-        animation: blink 1s infinite; /* Define the animation */
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) {
+      #loader div { animation-duration: 2.5s; }
     }
-
-    /* Define the keyframes for the animation */
-    @keyframes blink {
-        0% {
-            opacity: 1;
-        }
-        50% {
-            opacity: 0.5;
-        }
-        100% {
-            opacity: 1;
-        }
-    }
-</style>
-
+  </style>
 </head>
 <body>
-  <div id="splash-screen">
-    <h3 id="loading-text" class="loading-animation">Loading...</h3>
-    <!-- Add any additional elements for your splash screen -->
-</div>
-
-<!-- Your Flutter app will be injected here -->
-<script src="main.dart.js" type="application/javascript"></script>
-<script>
+  <!-- Loading screen, removed once Flutter has drawn its first frame. -->
+  <div id="loader" role="status" aria-label="Loading"><div></div></div>
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var loader = document.getElementById('loader');
+      loader.classList.add('done');
+      setTimeout(function () { loader.remove(); }, 600);
+    });
+  </script>
+  <!-- OLD CODE (legacy loader, was here in <body>):
+  <script>
     window.addEventListener('load', function(ev) {
       // Download main.dart.js
       _flutter.loader.loadEntrypoint({
@@ -120,5 +90,9 @@
       });
     });
   </script>
+  -->
+
+  <!-- NEW: flutter_bootstrap.js is generated by `flutter build` / `flutter run`. -->
+  <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>
